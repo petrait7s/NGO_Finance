@@ -39,7 +39,7 @@ const useStyles = makeStyles({
   status: { display: 'flex', alignItems: 'center', gap: '16px', height: '26px', padding: '0 12px', fontSize: tokens.fontSizeBase100, borderTop: `1px solid ${tokens.colorNeutralStroke2}`, background: tokens.colorNeutralBackground2, color: tokens.colorNeutralForeground3 },
   winBtn: { width: '46px', height: '44px', border: 'none', background: 'transparent', color: tokens.colorNeutralForeground1, display: 'grid', placeItems: 'center', cursor: 'pointer', ':hover': { background: tokens.colorSubtleBackgroundHover } },
   close: { ':hover': { background: '#C42B1C', color: '#fff' } },
-  mroot: { display: 'grid', gridTemplateRows: 'auto 1fr auto', height: '100%', overflow: 'hidden' },
+  mroot: { display: 'grid', gridTemplateRows: 'auto minmax(0, 1fr) auto', gridTemplateColumns: 'minmax(0, 1fr)', height: '100%', overflow: 'hidden' },
   mhead: { display: 'flex', alignItems: 'center', gap: '8px', padding: 'calc(env(safe-area-inset-top) + 8px) 12px 8px', background: tokens.colorNeutralBackground1, borderBottom: `1px solid ${tokens.colorNeutralStroke2}` },
   bottom: { display: 'grid', gridAutoFlow: 'column', gridAutoColumns: '1fr', paddingBottom: 'env(safe-area-inset-bottom)', background: tokens.colorNeutralBackground1, borderTop: `1px solid ${tokens.colorNeutralStroke2}`, boxShadow: tokens.shadow8 },
   bItem: { display: 'grid', justifyItems: 'center', gap: '2px', padding: '8px 2px 6px', minHeight: '56px', border: 'none', background: 'transparent', color: tokens.colorNeutralForeground3, fontSize: '11px', fontFamily: 'inherit', position: 'relative' },
@@ -355,7 +355,7 @@ function MobileShell({ onSearch }: { onSearch: () => void }) {
         <Button appearance="subtle" size="large" icon={<span style={{ position: 'relative', display: 'inline-flex' }}><Alert24Regular />{badges.notifications > 0 && <CounterBadge count={badges.notifications} size="small" color="danger" style={{ position: 'absolute', top: -4, right: -8 }} />}</span>} onClick={() => nav('/notifications')} aria-label="Notifications" />
         <ProfileMenu />
       </header>
-      <main style={{ overflow: 'auto', minHeight: 0, WebkitOverflowScrolling: 'touch' }} id="mf-content"><Outlet /></main>
+      <main style={{ overflowY: 'auto', overflowX: 'hidden', minHeight: 0, minWidth: 0, WebkitOverflowScrolling: 'touch' }} id="mf-content"><Outlet /></main>
       <nav className={s.bottom} aria-label="Main">
         {mobile.map((n) => {
           const Icon = NAV_ICONS_24[n.icon] ?? NAV_ICONS[n.icon];

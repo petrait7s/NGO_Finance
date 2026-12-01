@@ -1,14 +1,14 @@
 import * as React from 'react';
 import { Dialog, DialogSurface, DialogBody, DialogTitle, DialogContent, Input, Caption1, Text, tokens, Spinner } from '@fluentui/react-components';
-import { Search20Regular, Person20Regular, Money20Regular, ReceiptMoney20Regular, PeopleCommunity20Regular, PersonBoard20Regular, Flash20Regular } from '@fluentui/react-icons';
+import { Search20Regular, Person20Regular, Money20Regular, ReceiptMoney20Regular, PeopleCommunity20Regular, PersonBoard20Regular, Flash20Regular, History20Regular } from '@fluentui/react-icons';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../platform/client';
 import { useDebounced } from '../state/hooks';
 import { useApp } from '../state/store';
-import { useNavItems } from './Shell';
+import { useNavItems, recentItems } from './Shell';
 
-const KIND_ICON: Record<string, React.ReactElement> = { member: <Person20Regular />, loan: <Money20Regular />, voucher: <ReceiptMoney20Regular />, samity: <PeopleCommunity20Regular />, staff: <PersonBoard20Regular />, action: <Flash20Regular /> };
+const KIND_ICON: Record<string, React.ReactElement> = { recent: <History20Regular />, member: <Person20Regular />, loan: <Money20Regular />, voucher: <ReceiptMoney20Regular />, samity: <PeopleCommunity20Regular />, staff: <PersonBoard20Regular />, action: <Flash20Regular /> };
 
 interface Item { kind: string; title: string; subtitle: string; path: string }
 
@@ -51,7 +51,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     };
   }, [dq]);
   const filteredActions = actions.filter((a) => !q || a.title.toLowerCase().includes(q.toLowerCase())).slice(0, q ? 6 : 10);
-  const all = [...results, ...filteredActions];
+  const recent: Item[] = q ? [] : recentItems().slice(0, 6).map((r) => ({ kind: 'recent', title: r.title, subtitle: r.kind, path: r.path }));
+  const all = [...recent, ...results, ...filteredActions];
   React.useEffect(() => setSel(0), [q, results.length]);
   const go = (i: Item) => {
     nav(i.path);
@@ -76,7 +77,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               {all.map((r, i) => (
                 <div key={r.kind + r.path + i} role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onClick={() => go(r)} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '8px 10px', borderRadius: 6, cursor: 'pointer', background: i === sel ? tokens.colorSubtleBackgroundSelected : undefined }}>
                   <span style={{ color: tokens.colorBrandForeground1 }}>{KIND_ICON[r.kind]}</span>
-                  <div style={{ minWidth: 0 }}><Text block truncate wrap={false}>{r.title}</Text><Caption1 style={{ color: tokens.colorNeutralForeground3 }}>{r.kind === 'action' ? r.subtitle : `${r.kind} · ${r.subtitle}`}</Caption1></div>
+                  <div style={{ minWidth: 0 }}><Text block truncate wrap={false}>{r.title}</Text><Caption1 style={{ color: tokens.colorNeutralForeground3 }}>{r.kind === 'action' ? r.subtitle : r.kind === 'recent' ? `Recently opened · ${r.subtitle}` : `${r.kind} · ${r.subtitle}`}</Caption1></div>
                 </div>
               ))}
             </div>

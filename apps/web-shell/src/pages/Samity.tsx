@@ -71,7 +71,7 @@ export function SamityDetailPage() {
         <Kpi label="Meeting" value={`${f.day(s.meeting_day)}`} sub={`${s.meeting_time ?? ''} · ${s.meeting_place ?? ''}`} />
       </Grid>
       <Card title="Details"><KV cols={3} items={[['Village', s.village], ['Union', s.union_name], ['Upazila', s.upazila], ['District', s.district], ['Field officer', s.officer], ['Group leader', s.leader], ['Formed on', f.date(s.formed_on)], ['Type', s.kind]]} /></Card>
-      <div style={{ height: 480, display: 'flex' }}><DataGrid gridKey="samity-members" rows={members.data ?? []} columns={cols} fmt={fmt} loading={members.isLoading} onRowClick={(r) => nav(`/members/${r.id}`)} /></div>
+      <div style={{ height: 'max(420px, calc(100vh - 240px))', display: 'flex' }}><DataGrid gridKey="samity-members" rows={members.data ?? []} columns={cols} fmt={fmt} loading={members.isLoading} onRowClick={(r) => nav(`/members/${r.id}`)} /></div>
       {edit && <SamityDialog row={s} onClose={() => setEdit(false)} />}
     </Page>
   );

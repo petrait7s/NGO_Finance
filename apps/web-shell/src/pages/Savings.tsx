@@ -130,7 +130,7 @@ export function SavingsDetailPage() {
         <Kpi label="Withdrawal approval above" value={a.approval_above ? f.money(a.approval_above) : '—'} />
         <Kpi label="Status" value={<StatusBadge status={a.status} />} sub={`Opened ${f.date(a.opened_on)}`} />
       </Grid>
-      <div style={{ height: 480, display: 'flex' }}><DataGrid gridKey="savings-txns" rows={txns} columns={cols} fmt={fmt} /></div>
+      <div style={{ height: 'max(420px, calc(100vh - 240px))', display: 'flex' }}><DataGrid gridKey="savings-txns" rows={txns} columns={cols} fmt={fmt} /></div>
       <Card title="Account"><KV cols={3} items={[['Product', a.product], ['Type', a.kind], ['Weekly amount', f.money(a.weekly_amount)], ['Opened', f.date(a.opened_on)], ['Closed', f.date(a.closed_on)]]} /></Card>
       {dlg && <TxnDialog accountId={a.id} type={dlg} onClose={() => setDlg(null)} />}
     </Page>

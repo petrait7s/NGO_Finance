@@ -203,7 +203,7 @@ export function SyncPage() {
         {s && s.byEntity.length > 0 && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{s.byEntity.map((b) => <Badge key={b.entity} appearance="tint">{b.entity}: {b.n}</Badge>)}</div>}
       </Card>
       <div style={{ display: 'flex', gap: 8 }}><Button appearance={view === 'pending' ? 'primary' : 'secondary'} onClick={() => setView('pending')}>Pending</Button><Button appearance={view === 'synced' ? 'primary' : 'secondary'} onClick={() => setView('synced')}>Recently synced</Button></div>
-      <div style={{ height: 420, display: 'flex' }}><DataGrid gridKey="outbox" rows={box.data ?? []} columns={cols} fmt={fmt} loading={box.isLoading} emptyText={view === 'pending' ? 'Nothing waiting – all changes are synced' : 'No synced changes yet'} /></div>
+      <div style={{ height: 'max(420px, calc(100vh - 240px))', display: 'flex' }}><DataGrid gridKey="outbox" rows={box.data ?? []} columns={cols} fmt={fmt} loading={box.isLoading} emptyText={view === 'pending' ? 'Nothing waiting – all changes are synced' : 'No synced changes yet'} /></div>
     </Page>
   );
 }

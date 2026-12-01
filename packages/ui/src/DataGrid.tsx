@@ -48,9 +48,10 @@ export interface DataGridProps<T> {
 }
 
 const useStyles = makeStyles({
-  root: { display: 'flex', flexDirection: 'column', minHeight: 0, border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge, background: tokens.colorNeutralBackground1, overflow: 'hidden' },
+  root: { display: 'flex', flexDirection: 'column', flex: 1, width: '100%', minWidth: 0, minHeight: 0, boxSizing: 'border-box', border: `1px solid ${tokens.colorNeutralStroke2}`, borderRadius: tokens.borderRadiusLarge, background: tokens.colorNeutralBackground1, overflow: 'hidden' },
   bar: { display: 'flex', gap: '8px', alignItems: 'center', padding: '8px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, flexWrap: 'wrap' },
-  scroll: { overflow: 'auto', flex: 1, position: 'relative', contain: 'strict' },
+  scroll: { overflow: 'auto', flex: 1, position: 'relative', minHeight: 0, minWidth: 0 },
+  alt: { ':not(:hover)': { background: tokens.colorNeutralBackground2 } },
   table: { display: 'grid', minWidth: '100%' },
   head: { display: 'flex', position: 'sticky', top: 0, zIndex: 2, background: tokens.colorNeutralBackground2, borderBottom: `1px solid ${tokens.colorNeutralStroke2}` },
   th: { position: 'relative', display: 'flex', alignItems: 'center', gap: '4px', padding: '0 10px', height: '36px', fontWeight: tokens.fontWeightSemibold, fontSize: tokens.fontSizeBase200, color: tokens.colorNeutralForeground2, userSelect: 'none', cursor: 'pointer', boxSizing: 'border-box', whiteSpace: 'nowrap', overflow: 'hidden' },
@@ -166,7 +167,25 @@ export function DataGrid<T extends object>(p: DataGridProps<T>) {
   const useCards = narrow && !!p.mobileCard;
   const virt = useVirtualizer({ count: rows.length, getScrollElement: () => scrollRef.current, estimateSize: () => (useCards ? 88 : rowH), overscan: 12 });
   const visibleCols = table.getVisibleLeafColumns();
-  const totalW = table.getTotalSize();
+  const rawW = table.getTotalSize();
+  // Stretch columns proportionally so the grid always fills the available width (no dead space, no needless scrolling).
+  const [viewW, setViewW] = React.useState(0);
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setViewW(el.clientWidth));
+    ro.observe(el);
+    setViewW(el.clientWidth);
+    return () => ro.disconnect();
+  }, [useCards]);
+  const scale = viewW > 0 ? Math.max(0.8, (viewW - 1) / rawW) : 1;
+  const W = (n: number) => Math.floor(n * scale);
+  const totalW = Math.max(Math.floor(rawW * scale), viewW - 1);
+  const focusRow = (i: number) => {
+    if (i < 0 || i >= rows.length) return;
+    virt.scrollToIndex(i);
+    requestAnimationFrame(() => (scrollRef.current?.querySelector(`[data-ri="${i}"]`) as HTMLElement | null)?.focus());
+  };
   const hasTotals = p.columns.some((c) => c.total);
   const idOf = (r: T) => (p.rowId ? p.rowId(r) : String((r as Record<string, unknown>).id));
 
@@ -287,7 +306,7 @@ export function DataGrid<T extends object>(p: DataGridProps<T>) {
                 const c = (h.column.columnDef.meta as GridColumn<T> | undefined);
                 const sorted = h.column.getIsSorted();
                 return (
-                  <div key={h.id} role="columnheader" className={mergeClasses(s.th, (c?.type === 'money' || c?.type === 'number' || c?.type === 'percent') && s.num, i === 0 && c?.pin && s.pin)} style={{ width: h.getSize() }} onClick={h.column.getToggleSortingHandler()} aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}>
+                  <div key={h.id} role="columnheader" className={mergeClasses(s.th, (c?.type === 'money' || c?.type === 'number' || c?.type === 'percent') && s.num, i === 0 && c?.pin && s.pin)} style={{ width: W(h.getSize()) }} onClick={h.column.getToggleSortingHandler()} aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}>
                     {h.id === '__sel' ? (
                       <Checkbox checked={!!p.selected && p.selected.size > 0 && p.selected.size === leafRows.length ? true : p.selected?.size ? 'mixed' : false} onClick={(e) => e.stopPropagation()} onChange={(_, d) => p.onSelectedChange?.(d.checked ? new Set(leafRows.map((r) => idOf(r.original))) : new Set())} />
                     ) : (
@@ -305,7 +324,7 @@ export function DataGrid<T extends object>(p: DataGridProps<T>) {
             {p.loading ? (
               Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className={s.row} style={{ position: 'relative', height: rowH }}>
-                  {visibleCols.map((c) => <div key={c.id} className={s.td} style={{ width: c.getSize() }}><div className={s.skel} /></div>)}
+                  {visibleCols.map((c) => <div key={c.id} className={s.td} style={{ width: W(c.getSize()) }}><div className={s.skel} /></div>)}
                 </div>
               ))
             ) : rows.length === 0 ? (
@@ -320,18 +339,18 @@ export function DataGrid<T extends object>(p: DataGridProps<T>) {
                         {visibleCols.map((c, i) => {
                           const meta = c.columnDef.meta as GridColumn<T> | undefined;
                           const content = i === 0 || c.id === r.groupingColumnId ? <>{r.getIsExpanded() ? <ChevronDown16Regular /> : <ChevronRight16Regular />} {String(r.groupingValue ?? '—')} ({r.subRows.length})</> : meta?.total ? fmtCell(meta, r.getValue(c.id)) : '';
-                          return <div key={c.id} className={cellCls(meta)} style={{ width: c.getSize() }}>{content}</div>;
+                          return <div key={c.id} className={cellCls(meta)} style={{ width: W(c.getSize()) }}>{content}</div>;
                         })}
                       </div>
                     );
                   }
                   const id = idOf(r.original);
                   return (
-                    <div key={r.id} role="row" className={mergeClasses(s.row, p.onRowClick && s.click, p.rowClass?.(r.original))} style={{ height: rowH, transform: `translateY(${vi.start}px)` }} onClick={() => p.onRowClick?.(r.original)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && p.onRowClick?.(r.original)}>
+                    <div key={r.id} role="row" data-ri={vi.index} className={mergeClasses(s.row, vi.index % 2 === 1 && s.alt, p.onRowClick && s.click, p.rowClass?.(r.original))} style={{ height: rowH, transform: `translateY(${vi.start}px)` }} onClick={() => p.onRowClick?.(r.original)} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') p.onRowClick?.(r.original); else if (e.key === 'ArrowDown') { e.preventDefault(); focusRow(vi.index + 1); } else if (e.key === 'ArrowUp') { e.preventDefault(); focusRow(vi.index - 1); } else if (e.key === 'Home') { e.preventDefault(); focusRow(0); } else if (e.key === 'End') { e.preventDefault(); focusRow(rows.length - 1); } }}>
                       {r.getVisibleCells().map((cell, i) => {
                         const meta = cell.column.columnDef.meta as GridColumn<T> | undefined;
-                        if (cell.column.id === '__sel') return <div key={cell.id} className={s.td} style={{ width: cell.column.getSize() }} onClick={(e) => e.stopPropagation()}><Checkbox checked={!!p.selected?.has(id)} onChange={() => toggleSel(id)} /></div>;
-                        return <div key={cell.id} role="gridcell" className={cellCls(meta, i)} style={{ width: cell.column.getSize() }}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</div>;
+                        if (cell.column.id === '__sel') return <div key={cell.id} className={s.td} style={{ width: W(cell.column.getSize()) }} onClick={(e) => e.stopPropagation()}><Checkbox checked={!!p.selected?.has(id)} onChange={() => toggleSel(id)} /></div>;
+                        return <div key={cell.id} role="gridcell" className={cellCls(meta, i)} style={{ width: W(cell.column.getSize()) }}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</div>;
                       })}
                     </div>
                   );
@@ -343,7 +362,7 @@ export function DataGrid<T extends object>(p: DataGridProps<T>) {
                 {visibleCols.map((c, i) => {
                   const meta = c.columnDef.meta as GridColumn<T> | undefined;
                   const v = meta?.total ? leafRows.reduce((a, r) => a + Number(r.getValue(c.id) ?? 0), 0) : null;
-                  return <div key={c.id} className={cellCls(meta)} style={{ width: c.getSize() }}>{i === 0 ? L.totals : v !== null && meta ? fmtCell(meta, v) : ''}</div>;
+                  return <div key={c.id} className={cellCls(meta)} style={{ width: W(c.getSize()) }}>{i === 0 ? L.totals : v !== null && meta ? fmtCell(meta, v) : ''}</div>;
                 })}
               </div>
             )}

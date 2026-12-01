@@ -40,10 +40,10 @@ function OwnerDashboard({ auditor }: { auditor?: boolean }) {
   const kd = k.data;
   return (
     <>
-      <Grid min={200}>
+      <Grid min={168}>
         <Kpi label={t('Portfolio outstanding')} value={f.money(kd?.outstanding, { compact: true })} sub={`${f.num(kd?.borrowers ?? 0)} ${t('Borrowers')}`} icon={<Money24Regular />} loading={k.isLoading} onClick={() => nav('/reports/portfolio_by_branch')} />
         <Kpi label="PAR ≥ 30 days" value={f.pct(kd?.par30 ?? 0)} sub={`PAR1 ${f.pct(kd?.par1 ?? 0)} · ${t('Overdue')} ${f.money(kd?.overdue, { compact: true })}`} tone={(kd?.par30 ?? 0) > 0.05 ? 'bad' : 'good'} icon={<Warning24Regular />} loading={k.isLoading} onClick={() => nav('/reports/par_report')} />
-        <Kpi label={t('Collection rate')} value={f.pct(kd?.collectionRate ?? 0)} sub={`${f.money(kd?.collectedMonth, { compact: true })} in last 30 days`} tone={(kd?.collectionRate ?? 1) >= 0.95 ? 'good' : 'warn'} icon={<ArrowTrendingLines24Regular />} loading={k.isLoading} onClick={() => nav('/reports/collection_efficiency')} />
+        <Kpi label={t('Collection rate')} value={f.pct(kd?.collectionRate ?? 0)} sub={`${f.money(kd?.collectedMonth, { compact: true })} in last 30 days`} tone={(kd?.collectionRate ?? 1) >= 0.9 ? 'good' : 'warn'} icon={<ArrowTrendingLines24Regular />} loading={k.isLoading} onClick={() => nav('/reports/collection_efficiency')} />
         <Kpi label={t('Savings balance')} value={f.money(kd?.savings, { compact: true })} sub="Compulsory + voluntary" icon={<Savings24Regular />} loading={k.isLoading} onClick={() => nav('/reports/savings_by_branch')} />
         <Kpi label={t('Active members')} value={f.num(kd?.members ?? 0)} sub={`${f.pct(kd?.femaleRatio ?? 0, 0)} women`} icon={<People24Regular />} loading={k.isLoading} onClick={() => nav('/members')} />
         <Kpi label={t('Disbursed (30 days)')} value={f.money(kd?.disbursedMonth, { compact: true })} sub={`${f.num(kd?.disbursedCount ?? 0)} loans · ${kd?.pendingApprovals ?? 0} in pipeline`} icon={<Wallet24Regular />} loading={k.isLoading} onClick={() => nav(auditor ? '/reports/disbursement_register' : '/approvals')} />

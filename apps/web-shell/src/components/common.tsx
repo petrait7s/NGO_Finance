@@ -10,7 +10,7 @@ import { useApp } from '../state/store';
 export interface Action { key: string; label: string; icon?: React.ReactElement; onClick: () => void; primary?: boolean; disabled?: boolean; danger?: boolean; hotkey?: string }
 
 const useStyles = makeStyles({
-  page: { display: 'flex', flexDirection: 'column', gap: '16px', padding: '20px 24px 32px', minHeight: '100%', boxSizing: 'border-box', animationName: { from: { opacity: 0, transform: 'translateY(4px)' }, to: { opacity: 1, transform: 'none' } }, animationDuration: '180ms' },
+  page: { display: 'flex', flexDirection: 'column', gap: '16px', padding: '20px 24px 32px', minHeight: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', animationName: { from: { opacity: 0, transform: 'translateY(4px)' }, to: { opacity: 1, transform: 'none' } }, animationDuration: '180ms' },
   mpage: { padding: '12px 12px 96px', gap: '12px' },
   header: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' },
   bar: { display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' },

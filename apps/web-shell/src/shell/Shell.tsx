@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Button, Caption1, CounterBadge, Menu, MenuDivider, MenuGroup, MenuGroupHeader, MenuItem, MenuItemRadio, MenuList, MenuPopover, MenuTrigger, Text, Tooltip, makeStyles, mergeClasses, tokens, Input, Badge } from '@fluentui/react-components';
 import {
   Navigation20Regular, Search20Regular, Subtract16Regular, Maximize16Regular, SquareMultiple16Regular, Dismiss16Regular, Dismiss12Regular, Alert20Regular, CloudCheckmark16Regular, CloudOff16Regular,
-  ArrowSync16Regular, PersonSwap20Regular, SignOut20Regular, LockClosed20Regular, Keyboard20Regular, SlideText20Regular, Translate20Regular, DarkTheme20Regular, Person20Regular, MoreHorizontal24Regular, Alert24Regular,
+  ArrowSync16Regular, Add20Regular, PersonSwap20Regular, SignOut20Regular, LockClosed20Regular, Keyboard20Regular, SlideText20Regular, Translate20Regular, DarkTheme20Regular, Person20Regular, MoreHorizontal24Regular, Alert24Regular,
 } from '@fluentui/react-icons';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -23,15 +23,15 @@ import { APP_VERSION } from '../version';
 import { matchPath } from 'react-router-dom';
 
 const useStyles = makeStyles({
-  root: { display: 'grid', gridTemplateRows: 'auto 1fr auto', height: '100%', overflow: 'hidden' },
+  root: { display: 'grid', gridTemplateRows: 'auto minmax(0, 1fr) auto', gridTemplateColumns: 'minmax(0, 1fr)', height: '100%', overflow: 'hidden' },
   title: { display: 'flex', alignItems: 'center', height: '44px', gap: '8px', paddingLeft: '8px', borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, background: tokens.colorNeutralBackground2 },
-  body: { display: 'grid', gridTemplateColumns: 'auto 1fr', minHeight: 0 },
+  body: { display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', minHeight: 0, minWidth: 0 },
   nav: { width: '248px', borderRight: `1px solid ${tokens.colorNeutralStroke2}`, background: tokens.colorNeutralBackground2, overflowY: 'auto', padding: '8px 6px', transitionProperty: 'width', transitionDuration: '150ms', boxSizing: 'border-box' },
   navC: { width: '52px' },
   group: { padding: '12px 10px 4px', fontSize: tokens.fontSizeBase100, fontWeight: tokens.fontWeightSemibold, color: tokens.colorNeutralForeground3, textTransform: 'uppercase', letterSpacing: '.06em' },
   item: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', height: '36px', padding: '0 10px', borderRadius: tokens.borderRadiusMedium, border: 'none', background: 'transparent', color: tokens.colorNeutralForeground1, cursor: 'pointer', fontSize: tokens.fontSizeBase300, textAlign: 'left', position: 'relative', fontFamily: 'inherit', ':hover': { background: tokens.colorSubtleBackgroundHover } },
   active: { background: tokens.colorSubtleBackgroundSelected, fontWeight: tokens.fontWeightSemibold, '::before': { content: '""', position: 'absolute', left: 0, top: '9px', bottom: '9px', width: '3px', borderRadius: '2px', background: tokens.colorBrandBackground } },
-  main: { display: 'flex', flexDirection: 'column', minHeight: 0, minWidth: 0 },
+  main: { display: 'flex', flexDirection: 'column', minHeight: 0, minWidth: 0, overflow: 'hidden' },
   tabs: { display: 'flex', gap: '2px', padding: '4px 8px 0', borderBottom: `1px solid ${tokens.colorNeutralStroke2}`, background: tokens.colorNeutralBackground2, overflowX: 'auto', flexShrink: 0 },
   tab: { display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 6px 6px 12px', borderRadius: '6px 6px 0 0', cursor: 'pointer', fontSize: tokens.fontSizeBase200, whiteSpace: 'nowrap', color: tokens.colorNeutralForeground2, maxWidth: '200px', ':hover': { background: tokens.colorSubtleBackgroundHover } },
   tabA: { background: tokens.colorNeutralBackground3, color: tokens.colorNeutralForeground1, fontWeight: tokens.fontWeightSemibold, boxShadow: `inset 0 2px 0 ${tokens.colorBrandBackground}` },
@@ -143,7 +143,14 @@ function DesktopShell({ onSearch, onShortcuts }: { onSearch: () => void; onShort
   const { t } = useTranslation();
   const loc = useLocation();
   const nav = useNavigate();
-  const collapsed = useApp((x) => x.navCollapsed);
+  const prefCollapsed = useApp((x) => x.navCollapsed);
+  const [narrow, setNarrow] = React.useState(() => window.innerWidth < 1180);
+  React.useEffect(() => {
+    const on = () => setNarrow(window.innerWidth < 1180);
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
+  const collapsed = prefCollapsed || narrow;
   const setPref = useApp((x) => x.setPref);
   const tabs = useApp((x) => x.tabs);
   const openTab = useApp((x) => x.openTab);
@@ -163,6 +170,10 @@ function DesktopShell({ onSearch, onShortcuts }: { onSearch: () => void; onShort
   React.useEffect(() => {
     const r = ROUTES.find((x) => matchPath(x.path, loc.pathname));
     if (r) openTab({ path: loc.pathname + loc.search, title: r.title });
+    if (r && /\/:(id|samityId)$/.test(r.path) && !loc.pathname.endsWith('/new')) {
+      const t0 = setTimeout(() => rememberRecent(loc.pathname, r.title, document.querySelector('#mf-content h1')?.textContent ?? r.title), 900);
+      return () => clearTimeout(t0);
+    }
     document.title = `${t(r?.title ?? 'MicroFlow')} · ${org.name}`;
   }, [loc.pathname, loc.search, openTab, t, org.name]);
 
@@ -173,14 +184,15 @@ function DesktopShell({ onSearch, onShortcuts }: { onSearch: () => void; onShort
   return (
     <div className={s.root}>
       <header className={mergeClasses(s.title, d && 'mf-drag')}>
-        <Button className="mf-nodrag" appearance="subtle" icon={<Navigation20Regular />} onClick={() => setPref('navCollapsed', !collapsed)} aria-label="Toggle navigation" />
+        <Button className="mf-nodrag" appearance="subtle" icon={<Navigation20Regular />} onClick={() => setPref('navCollapsed', !prefCollapsed)} aria-label="Toggle navigation" />
         {org.logo ? <img src={org.logo} alt="" style={{ width: 22, height: 22, objectFit: 'contain' }} /> : <div style={{ width: 22, height: 22, borderRadius: 6, background: tokens.colorBrandBackground, color: '#fff', display: 'grid', placeItems: 'center', fontSize: 12, fontWeight: 700 }}>{org.short.slice(0, 1)}</div>}
-        <Text weight="semibold" style={{ whiteSpace: 'nowrap' }}>{org.name}</Text>
-        <Caption1 style={{ color: tokens.colorNeutralForeground3, whiteSpace: 'nowrap' }}>MicroFlow</Caption1>
+        <Text weight="semibold" truncate wrap={false} style={{ maxWidth: narrow ? 180 : 360 }}>{org.name}</Text>
+        {!narrow && <Caption1 style={{ color: tokens.colorNeutralForeground3, whiteSpace: 'nowrap' }}>MicroFlow</Caption1>}
         <div className="mf-nodrag" style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
-          <Input data-tour="search" size="small" readOnly onClick={onSearch} onFocus={(e) => { e.target.blur(); onSearch(); }} contentBefore={<Search20Regular />} contentAfter={<Caption1 style={{ color: tokens.colorNeutralForeground4 }}>Ctrl+K</Caption1>} placeholder={t('Search members, loans, vouchers…')} style={{ width: 'min(480px, 40vw)' }} />
+          <Input data-tour="search" size="small" readOnly onClick={onSearch} onFocus={(e) => { e.target.blur(); onSearch(); }} contentBefore={<Search20Regular />} contentAfter={<Caption1 style={{ color: tokens.colorNeutralForeground4 }}>Ctrl+K</Caption1>} placeholder={t('Search members, loans, vouchers…')} style={{ width: 'min(480px, 34vw)', minWidth: 160 }} />
         </div>
         <div className="mf-nodrag" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <QuickCreate />
           <Tooltip content={t('Notifications')} relationship="label">
             <Button appearance="subtle" icon={<span style={{ position: 'relative', display: 'inline-flex' }}><Alert20Regular />{badges.notifications > 0 && <CounterBadge count={badges.notifications} size="small" color="danger" style={{ position: 'absolute', top: -6, right: -10 }} />}</span>} onClick={() => nav('/notifications')} />
           </Tooltip>
@@ -375,5 +387,42 @@ function MobileShell({ onSearch }: { onSearch: () => void }) {
         </div>
       )}
     </div>
+  );
+}
+
+export interface RecentItem { path: string; kind: string; title: string; at: number }
+export function rememberRecent(path: string, kind: string, title: string) {
+  try {
+    const cur = JSON.parse(localStorage.getItem('mf.recent') ?? '[]') as RecentItem[];
+    const next = [{ path, kind, title, at: Date.now() }, ...cur.filter((x) => x.path !== path)].slice(0, 10);
+    localStorage.setItem('mf.recent', JSON.stringify(next));
+  } catch {
+    /* storage unavailable */
+  }
+}
+export function recentItems(): RecentItem[] {
+  try {
+    return JSON.parse(localStorage.getItem('mf.recent') ?? '[]') as RecentItem[];
+  } catch {
+    return [];
+  }
+}
+
+/** Title-bar "New" menu: create the most common records from anywhere. */
+function QuickCreate() {
+  const nav = useNavigate();
+  const { t } = useTranslation();
+  const session = useApp((x) => x.session);
+  const has = (p: string) => !!session && (session.isSuperAdmin || session.permissions.includes(p));
+  const items = [
+    ['members.create', 'New member', '/members/new'], ['loans.create', 'Loan application', '/loans/new'], ['savings.create', 'Savings account', '/savings?open='],
+    ['collection.create', 'Collection sheet', '/collection'], ['accounts.create', 'Voucher', '/accounts/vouchers/new'], ['grants.create', 'Project', '/grants'],
+  ].filter(([p]) => has(p));
+  if (!items.length) return null;
+  return (
+    <Menu>
+      <MenuTrigger disableButtonEnhancement><Button appearance="primary" size="small" icon={<Add20Regular />}>{t('New')}</Button></MenuTrigger>
+      <MenuPopover><MenuList>{items.map(([, label, path]) => <MenuItem key={path} onClick={() => nav(path)}>{t(label)}</MenuItem>)}</MenuList></MenuPopover>
+    </Menu>
   );
 }

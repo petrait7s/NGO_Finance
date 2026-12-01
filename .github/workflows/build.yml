@@ -154,7 +154,11 @@ jobs:
           VERSION_NAME: ${{ github.ref_type == 'tag' && github.ref_name || '1.0.0' }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          for i in 1 2 3; do
+            ./gradlew assembleRelease --no-daemon --init-script ../../../.github/mirror.init.gradle && break
+            if [ "$i" = 3 ]; then exit 1; fi
+            echo "Gradle attempt $i failed (often a transient Maven 429) – retrying in 60s"; sleep 60
+          done
           mkdir -p ../../../dist-apk
           cp app/build/outputs/apk/release/*.apk ../../../dist-apk/MicroFlow-${VERSION_NAME#v}.apk
       - uses: actions/upload-artifact@v4

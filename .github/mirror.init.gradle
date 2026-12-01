@@ -1,0 +1,12 @@
+// CI-only: prefer Google's Maven Central mirror for every project (including Capacitor plugins)
+// to avoid HTTP 429 rate limits from repo.maven.apache.org on shared GitHub runners.
+allprojects {
+    buildscript {
+        repositories {
+            maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        }
+    }
+    repositories {
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+    }
+}

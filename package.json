@@ -1,0 +1,57 @@
+{
+  "name": "microflow",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "MicroFlow – NGO & Microfinance management suite (demo)",
+  "workspaces": [
+    "packages/*",
+    "apps/web-shell",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @microflow/web-shell",
+    "dev:desktop": "npm run build:main && concurrently -k \"npm run dev -w @microflow/web-shell\" \"wait-on tcp:5173 && cd apps/desktop && npx electron . --dev\"",
+    "dev:mobile": "npm run build:web && npx --prefix apps/mobile cap run android",
+    "build:web": "npm run build -w @microflow/web-shell",
+    "build:main": "node scripts/build-main.mjs",
+    "build:desktop-app": "npm run build:web && npm run build:main && node scripts/copy-renderer.mjs",
+    "build:win": "npm run build:desktop-app && cd apps/desktop && npx electron-builder --win nsis portable --x64 --publish never",
+    "build:linux": "npm run build:desktop-app && cd apps/desktop && npx electron-builder --linux AppImage --x64 --publish never",
+    "build:android": "npm run build:web && cd apps/mobile && npx cap sync android && cd android && ./gradlew assembleRelease",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "format": "prettier --write .",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "prepare": "husky || true"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.56.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.18.0",
+    "@types/react": "^18.3.26",
+    "@types/react-dom": "^18.3.7",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "electron": "^38.2.2",
+    "electron-updater": "^6.6.2",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7",
+    "wait-on": "^8.0.5"
+  }
+}

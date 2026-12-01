@@ -1,0 +1,23 @@
+{
+  "name": "microflow-desktop",
+  "productName": "MicroFlow",
+  "version": "1.0.0",
+  "description": "MicroFlow – NGO & Microfinance Suite",
+  "author": { "name": "MicroFlow", "email": "support@example.org" },
+  "homepage": "https://example.org/microflow",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "out/main.cjs",
+  "scripts": {
+    "postinstall": "electron-builder install-app-deps",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "better-sqlite3": "12.4.1",
+    "electron-updater": "6.6.2"
+  },
+  "devDependencies": {
+    "electron": "38.2.2",
+    "electron-builder": "26.0.12"
+  }
+}

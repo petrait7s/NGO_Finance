@@ -1,0 +1,44 @@
+appId: org.microflow.desktop
+productName: MicroFlow
+copyright: Copyright © 2026 MicroFlow
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - renderer/**/*
+  - package.json
+asarUnpack:
+  - "**/node_modules/better-sqlite3/**"
+npmRebuild: true
+publish:
+  - provider: generic
+    url: https://updates.example.org/microflow/
+    channel: latest
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: MicroFlow-${version}-${arch}-${target}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: MicroFlow
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+portable:
+  artifactName: MicroFlow-${version}-portable.exe
+linux:
+  icon: build/icon.png
+  category: Office
+  target:
+    - target: AppImage
+      arch: [x64]
+  artifactName: MicroFlow-${version}-${arch}.${ext}
+  synopsis: NGO & Microfinance Suite

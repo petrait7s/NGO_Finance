@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MicroFlow</string>
+    <string name="title_activity_main">MicroFlow</string>
+    <string name="package_name">org.microflow.app</string>
+    <string name="custom_url_scheme">org.microflow.app</string>
+</resources>

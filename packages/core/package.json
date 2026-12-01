@@ -1,0 +1,1 @@
+{"name":"@microflow/core","version":"1.0.0","private":true,"type":"module","main":"src/index.ts","types":"src/index.ts","dependencies":{"@microflow/data":"*","hash-wasm":"^4.12.0","kysely":"0.28.8","zod":"3.25.76"}}

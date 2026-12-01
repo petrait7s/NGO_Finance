@@ -22,8 +22,8 @@ win:
       arch: [x64]
     - target: portable
       arch: [x64]
-  artifactName: MicroFlow-${version}-${arch}-${target}.${ext}
 nsis:
+  artifactName: MicroFlow-Setup-${version}-${arch}.${ext}
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true

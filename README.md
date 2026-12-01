@@ -76,7 +76,7 @@ Open the finished run. Scroll to **Artifacts** at the bottom:
 
 | Artifact | Contains |
 |---|---|
-| `MicroFlow-windows` | `MicroFlow-1.0.0-x64-nsis.exe` (installer), `MicroFlow-1.0.0-portable.exe` |
+| `MicroFlow-windows` | `MicroFlow-Setup-1.0.0-x64.exe` (installer), `MicroFlow-1.0.0-portable.exe` |
 | `MicroFlow-linux` | `MicroFlow-1.0.0-x86_64.AppImage` |
 | `MicroFlow-android` | `MicroFlow-1.0.0.apk` |
 

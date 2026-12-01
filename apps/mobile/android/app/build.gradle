@@ -19,9 +19,10 @@ android {
     // Release signing: uses the keystore supplied by CI secrets when present; otherwise falls back to the
     // debug key so the APK is still installable for demos (zero-setup builds).
     def ks = System.getenv("ANDROID_KEYSTORE_FILE")
+    def hasKeystore = ks != null && new File(ks).exists()
     signingConfigs {
         release {
-            if (ks && file(ks).exists()) {
+            if (hasKeystore) {
                 storeFile file(ks)
                 storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("ANDROID_KEY_ALIAS")
@@ -31,7 +32,7 @@ android {
     }
     buildTypes {
         release {
-            signingConfig (ks && file(ks).exists()) ? signingConfigs.release : signingConfigs.debug
+            signingConfig = hasKeystore ? signingConfigs.release : signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

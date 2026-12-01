@@ -52,7 +52,7 @@ export function systemService(ctx: Ctx) {
       const s = z.object({
         template: z.enum(['small', 'medium', 'large']), orgName: z.string().min(3), orgNameBn: z.string().optional().nullable(), shortName: z.string().min(2).max(10),
         address: z.string().optional().nullable(), phone: z.string().optional().nullable(), branchName: z.string().min(2), branchCode: z.string().regex(/^[A-Z]{2,5}$/, '2–5 capital letters'), district: z.string().min(2), upazila: z.string().min(2),
-        adminName: z.string().min(3), adminUsername: z.string().regex(/^[a-z0-9._]{3,30}$/), adminPassword: z.string().min(8), accent: z.string().default('#0F6CBD'),
+        adminName: z.string().min(3), adminUsername: z.string().regex(/^[a-z0-9._]{3,30}$/), adminPassword: z.string().min(8), accent: z.string().default('#075B62'),
       }).parse(arg);
       const done = await get('app.setup_done');
       if (done === 'true') throw new ServiceError('Setup already completed. Use Reset or Empty Mode first.');

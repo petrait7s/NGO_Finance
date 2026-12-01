@@ -6,6 +6,7 @@ import { districtNames, upazilasOf, SETUP_TEMPLATES } from '@microflow/core';
 import { api } from '../platform/client';
 import { ACCENTS } from '../theme/theme';
 import { Card } from '@microflow/ui';
+import { PetraCredit, WindowStrip } from '../components/Brand';
 
 /** First-run setup wizard: organization → structure template → first branch → administrator. */
 export function SetupWizard({ onDone }: { onDone: () => void }) {
@@ -13,7 +14,7 @@ export function SetupWizard({ onDone }: { onDone: () => void }) {
   const [step, setStep] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState('');
-  const [f, setF] = React.useState({ template: 'medium' as 'small' | 'medium' | 'large', orgName: '', orgNameBn: '', shortName: '', address: '', phone: '', accent: '#0F6CBD', branchName: '', branchCode: '', district: 'Tangail', upazila: '', adminName: '', adminUsername: 'admin', adminPassword: '', confirm: '' });
+  const [f, setF] = React.useState({ template: 'medium' as 'small' | 'medium' | 'large', orgName: '', orgNameBn: '', shortName: '', address: '', phone: '', accent: '#075B62', branchName: '', branchCode: '', district: 'Tangail', upazila: '', adminName: '', adminUsername: 'admin', adminPassword: '', confirm: '' });
   const set = (k: keyof typeof f) => (_: unknown, d: { value: string }) => setF({ ...f, [k]: d.value });
   const steps = ['Organization', 'Structure', 'First branch', 'Administrator'];
   const valid = [f.orgName.length >= 3 && f.shortName.length >= 2, true, f.branchName.length >= 2 && /^[A-Z]{2,5}$/.test(f.branchCode) && !!f.upazila, f.adminName.length >= 3 && /^[a-z0-9._]{3,30}$/.test(f.adminUsername) && f.adminPassword.length >= 8 && f.adminPassword === f.confirm];
@@ -30,7 +31,8 @@ export function SetupWizard({ onDone }: { onDone: () => void }) {
     }
   };
   return (
-    <div className="mf-splash" style={{ overflow: 'auto', placeItems: 'start center', padding: '32px 12px' }}>
+    <div className="mf-splash" style={{ overflow: 'auto', placeItems: 'start center', padding: '44px 12px 32px' }}>
+      <WindowStrip />
       <div className="mf-pop" style={{ width: 'min(760px, 100%)', display: 'grid', gap: 16 }}>
         <div><Title2>{t('Setup wizard')}</Title2><br /><Caption1>Configure MicroFlow for your organization. Everything can be changed later in Settings.</Caption1></div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -101,7 +103,8 @@ export function SetupWizard({ onDone }: { onDone: () => void }) {
             {step < 3 ? <Button appearance="primary" disabled={!valid[step]} onClick={() => setStep(step + 1)}>{t('Next')}</Button> : <Button appearance="primary" disabled={!valid[3] || busy} onClick={finish}>{busy ? <Spinner size="tiny" /> : t('Finish')}</Button>}
           </div>
         </Card>
-        <Caption1 style={{ textAlign: 'center' }}>Want the populated demo instead? Finish setup, then use Settings → Demo tools → Reset demo data.</Caption1>
+        <Caption1 style={{ textAlign: 'center' }}>Prefer the fully populated demonstration? Complete setup, then choose Settings → Demo tools → Reset demo data.</Caption1>
+        <div style={{ textAlign: 'center' }}><PetraCredit /></div>
       </div>
     </div>
   );

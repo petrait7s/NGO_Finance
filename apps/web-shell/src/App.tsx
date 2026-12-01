@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from './i18n';
 import { buildTheme } from './theme/theme';
 import { useApp } from './state/store';
-import { initServices, onEvent, api, platformKind } from './platform/client';
+import { initServices, onEvent, api } from './platform/client';
 import { ToastHost, ConfirmHost } from './components/feedback';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Shell } from './shell/Shell';
@@ -14,6 +14,7 @@ import { LoginPage } from './pages/Login';
 import { SetupWizard } from './pages/Setup';
 import { ROUTES } from './routes';
 import { APP_NAME } from './components/common';
+import { BRAND, PetraCredit, WindowStrip } from './components/Brand';
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
 
@@ -23,7 +24,7 @@ export function App() {
   const orgAccent = useApp((s) => s.settings['org.accent']);
   const density = useApp((s) => s.density);
   const lang = useApp((s) => s.lang);
-  const theme = React.useMemo(() => buildTheme(mode, accentOverride || orgAccent || '#0F6CBD'), [mode, accentOverride, orgAccent]);
+  const theme = React.useMemo(() => buildTheme(mode, accentOverride || orgAccent || '#075B62'), [mode, accentOverride, orgAccent]);
   React.useEffect(() => {
     void i18n.changeLanguage(lang);
     document.documentElement.lang = lang;
@@ -120,16 +121,17 @@ export function Splash({ msg, pct, error, onRetry }: { msg: string; pct?: number
   const logo = useApp((s) => s.settings['org.logo']);
   return (
     <div className="mf-splash">
+      <WindowStrip />
       <div className="mf-pop" style={{ display: 'grid', justifyItems: 'center', gap: 16, width: 'min(380px, 86vw)', textAlign: 'center' }}>
         {logo ? <img src={logo} alt="" style={{ width: 72, height: 72, objectFit: 'contain' }} /> : (
-          <div style={{ width: 72, height: 72, borderRadius: 20, background: 'linear-gradient(135deg,#0F6CBD,#5B5FC7)', display: 'grid', placeItems: 'center', color: '#fff', fontSize: 30, fontWeight: 700, boxShadow: '0 12px 32px rgba(15,108,189,.35)' }}>M</div>
+          <div style={{ width: 72, height: 72, borderRadius: 20, background: `linear-gradient(135deg, ${BRAND.teal}, ${BRAND.tealDark})`, display: 'grid', placeItems: 'center', color: BRAND.gold, fontSize: 30, fontWeight: 700, boxShadow: '0 12px 32px rgba(7,91,98,.35)' }}>M</div>
         )}
-        <Title2 style={{ color: '#1b1b1b' }}>{org || APP_NAME}</Title2>
-        <Caption1 style={{ color: '#555', marginTop: -10 }}>NGO & Microfinance Suite · {platformKind}</Caption1>
+        <Title2 style={{ color: BRAND.charcoal }}>{org || APP_NAME}</Title2>
+        <Caption1 style={{ color: '#555', marginTop: -10 }}>NGO & Microfinance Suite</Caption1>
         {error ? (
           <>
             <Body1 style={{ color: tokens.colorPaletteRedForeground1 }}>{msg}</Body1>
-            <button onClick={onRetry} style={{ padding: '8px 18px', borderRadius: 6, border: 0, background: '#0F6CBD', color: '#fff' }}>Retry</button>
+            <button onClick={onRetry} style={{ padding: '8px 18px', borderRadius: 6, border: 0, background: BRAND.teal, color: '#fff' }}>Retry</button>
           </>
         ) : (
           <>
@@ -137,6 +139,7 @@ export function Splash({ msg, pct, error, onRetry }: { msg: string; pct?: number
             <Body1 style={{ color: '#444' }}>{msg}{pct !== undefined ? ` · ${pct}%` : ''}</Body1>
           </>
         )}
+        <div style={{ position: 'fixed', bottom: 24 }}><PetraCredit /></div>
       </div>
     </div>
   );

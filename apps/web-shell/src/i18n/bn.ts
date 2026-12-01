@@ -1,6 +1,6 @@
 export const bn: Record<string, string> = {
   'Dashboard': 'ড্যাশবোর্ড', 'Members': 'সদস্য', 'Member': 'সদস্য', 'Samity': 'সমিতি', 'Loans': 'ঋণ', 'Loan': 'ঋণ', 'Savings': 'সঞ্চয়', 'Collection': 'আদায়', 'Collection Sheet': 'আদায় শিট',
-  'Reports': 'রিপোর্ট', 'Report Center': 'রিপোর্ট সেন্টার', 'Settings': 'সেটিংস', 'Sign in': 'সাইন ইন', 'Sign out': 'সাইন আউট', 'Username': 'ইউজারনেম', 'Password': 'পাসওয়ার্ড',
+  'Reports': 'রিপোর্ট', 'Report Center': 'রিপোর্ট সেন্টার', 'Settings': 'সেটিংস', 'Sign in': 'প্রবেশ করুন', 'Sign out': 'সাইন আউট', 'Username': 'ব্যবহারকারী নাম', 'Password': 'পাসওয়ার্ড',
   'Search': 'অনুসন্ধান', 'Search members, loans, vouchers…': 'সদস্য, ঋণ, ভাউচার খুঁজুন…', 'New': 'নতুন', 'Edit': 'সম্পাদনা', 'Save': 'সংরক্ষণ', 'Cancel': 'বাতিল', 'Delete': 'মুছুন',
   'Approve': 'অনুমোদন', 'Reject': 'প্রত্যাখ্যান', 'Print': 'প্রিন্ট', 'Export': 'এক্সপোর্ট', 'Refresh': 'রিফ্রেশ', 'Close': 'বন্ধ', 'Back': 'পেছনে', 'Next': 'পরবর্তী', 'Finish': 'সম্পন্ন',
   'Online': 'অনলাইন', 'Offline': 'অফলাইন', 'Pending sync': 'সিঙ্ক বাকি', 'Sync now': 'এখন সিঙ্ক করুন', 'Sync Center': 'সিঙ্ক সেন্টার', 'Language': 'ভাষা', 'Theme': 'থিম',
@@ -15,7 +15,7 @@ export const bn: Record<string, string> = {
   'Fixed Assets': 'স্থায়ী সম্পদ', 'Period Close': 'পিরিয়ড বন্ধ', 'Bank Reconciliation': 'ব্যাংক সমন্বয়', 'Projects & Grants': 'প্রকল্প ও অনুদান', 'Donors': 'দাতা সংস্থা',
   'Staff': 'কর্মী', 'Attendance & Leave': 'হাজিরা ও ছুটি', 'Payroll': 'বেতন', 'Notifications': 'নোটিফিকেশন', 'Users': 'ব্যবহারকারী', 'Role Builder': 'রোল বিল্ডার',
   'Organization': 'সংগঠন', 'Audit Log': 'অডিট লগ', 'Import Data': 'ডাটা ইমপোর্ট', 'Products': 'পণ্যসমূহ', 'More': 'আরও', 'Profile': 'প্রোফাইল', 'Switch role': 'রোল পরিবর্তন',
-  'Demo Tour': 'ডেমো ট্যুর', 'Keyboard shortcuts': 'কীবোর্ড শর্টকাট', 'Welcome back': 'আবার স্বাগতম', 'Choose a demo role': 'একটি ডেমো রোল বেছে নিন', 'or sign in with username': 'অথবা ইউজারনেম দিয়ে সাইন ইন করুন',
+  'Demo Tour': 'ডেমো ট্যুর', 'Keyboard shortcuts': 'কীবোর্ড শর্টকাট', 'Welcome back': 'পুনরায় স্বাগতম', 'Choose a demo role': 'প্রদর্শনী ভূমিকা নির্বাচন করুন', 'or sign in with username': 'অথবা ব্যবহারকারী নাম দিয়ে প্রবেশ করুন',
   'Field Operations': 'মাঠ কার্যক্রম', 'Accounts': 'হিসাব', 'Grants & Projects': 'অনুদান ও প্রকল্প', 'HR & Payroll': 'মানবসম্পদ ও বেতন', 'Insights': 'রিপোর্ট', 'Administration': 'প্রশাসন', 'Home': 'হোম',
   'Loan applications': 'ঋণ আবেদন', 'Apply for loan': 'ঋণ আবেদন', 'Disburse': 'বিতরণ', 'Verify': 'যাচাই', 'Repayment schedule': 'কিস্তির তালিকা', 'Payments': 'পরিশোধ',
   'Timeline': 'টাইমলাইন', 'Loan statement': 'ঋণ বিবরণী', 'Early settlement': 'আগাম পরিশোধ', 'Reschedule': 'পুনঃতফসিল', 'Write off': 'অবলোপন', 'Repay': 'কিস্তি জমা',

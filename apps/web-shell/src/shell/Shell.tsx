@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Button, Caption1, CounterBadge, Menu, MenuDivider, MenuGroup, MenuGroupHeader, MenuItem, MenuItemRadio, MenuList, MenuPopover, MenuTrigger, Text, Tooltip, makeStyles, mergeClasses, tokens, Input, Badge } from '@fluentui/react-components';
 import {
   Navigation20Regular, Search20Regular, Subtract16Regular, Maximize16Regular, SquareMultiple16Regular, Dismiss16Regular, Dismiss12Regular, Alert20Regular, CloudCheckmark16Regular, CloudOff16Regular,
-  ArrowSync16Regular, PersonSwap20Regular, SignOut20Regular, LockClosed20Regular, Keyboard20Regular, Sparkle20Regular, Translate20Regular, DarkTheme20Regular, Person20Regular, MoreHorizontal24Regular, Alert24Regular,
+  ArrowSync16Regular, PersonSwap20Regular, SignOut20Regular, LockClosed20Regular, Keyboard20Regular, SlideText20Regular, Translate20Regular, DarkTheme20Regular, Person20Regular, MoreHorizontal24Regular, Alert24Regular,
 } from '@fluentui/react-icons';
 import { useTranslation } from 'react-i18next';
 import { useQueryClient } from '@tanstack/react-query';
@@ -304,7 +304,7 @@ export function ProfileMenu({ onShortcuts }: { onShortcuts?: () => void }) {
           <MenuGroup><MenuGroupHeader><DarkTheme20Regular style={{ verticalAlign: 'middle' }} /> {t('Theme')}</MenuGroupHeader>
             <MenuItemRadio name="theme" value="light">{t('Light')}</MenuItemRadio><MenuItemRadio name="theme" value="dark">{t('Dark')}</MenuItemRadio><MenuItemRadio name="theme" value="contrast">{t('High contrast')}</MenuItemRadio><MenuItemRadio name="theme" value="system">System</MenuItemRadio></MenuGroup>
           <MenuDivider />
-          <MenuItem icon={<Sparkle20Regular />} onClick={() => { nav('/'); setTour(true); }}>{t('Demo Tour')}</MenuItem>
+          <MenuItem icon={<SlideText20Regular />} onClick={() => { nav('/'); setTour(true); }}>{t('Demo Tour')}</MenuItem>
           {onShortcuts && <MenuItem icon={<Keyboard20Regular />} secondaryContent="F1" onClick={onShortcuts}>{t('Keyboard shortcuts')}</MenuItem>}
           <MenuItem icon={<LockClosed20Regular />} secondaryContent="Ctrl+L" onClick={() => setLocked(true)}>Lock</MenuItem>
           <MenuItem icon={<SignOut20Regular />} onClick={async () => { await api().auth.logout(); qc.clear(); setSession(null); }}>{t('Sign out')}</MenuItem>

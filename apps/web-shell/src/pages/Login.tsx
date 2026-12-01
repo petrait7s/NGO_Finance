@@ -7,11 +7,12 @@ import { api, platformKind } from '../platform/client';
 import { useApp } from '../state/store';
 import { Avatar, useOrg, APP_NAME } from '../components/common';
 import { notify } from '../components/feedback';
+import { BRAND, PetraCredit, WindowStrip } from '../components/Brand';
 
 const useStyles = makeStyles({
   root: { minHeight: '100%', display: 'grid', gridTemplateColumns: 'minmax(0, 1.05fr) minmax(0, 1fr)', '@media (max-width: 900px)': { gridTemplateColumns: '1fr' } },
   hero: { position: 'relative', overflow: 'hidden', padding: '48px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: '#fff', '@media (max-width: 900px)': { display: 'none' } },
-  panel: { display: 'grid', placeItems: 'center', padding: '32px 20px', background: tokens.colorNeutralBackground1 },
+  panel: { display: 'grid', placeItems: 'center', padding: '48px 20px 32px', background: tokens.colorNeutralBackground1 },
   box: { width: 'min(520px, 100%)', display: 'grid', gap: '18px' },
   tiles: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(150px, 100%), 1fr))', gap: '10px' },
   tile: { display: 'grid', justifyItems: 'center', textAlign: 'center', gap: '6px', padding: '14px 8px', borderRadius: tokens.borderRadiusXLarge, border: `1px solid ${tokens.colorNeutralStroke2}`, background: tokens.colorNeutralBackground1, cursor: 'pointer', fontFamily: 'inherit', color: tokens.colorNeutralForeground1, transitionDuration: '150ms', transitionProperty: 'box-shadow, transform, border-color', minHeight: '128px', ':hover': { boxShadow: tokens.shadow8, transform: 'translateY(-2px)', borderTopColor: tokens.colorBrandStroke1, borderRightColor: tokens.colorBrandStroke1, borderBottomColor: tokens.colorBrandStroke1, borderLeftColor: tokens.colorBrandStroke1 } },
@@ -45,27 +46,29 @@ export function LoginPage() {
   };
   return (
     <div className={s.root}>
-      <div className={s.hero} style={{ background: `radial-gradient(900px 500px at 10% 0%, ${org.accent}ee, transparent 70%), linear-gradient(140deg, #0b2a4a, #13315f 50%, #1c1f4a)` }}>
+      <WindowStrip />
+      <div className={s.hero} style={{ background: `radial-gradient(900px 520px at 8% 0%, ${BRAND.teal}, transparent 70%), radial-gradient(700px 420px at 100% 100%, rgba(198,161,91,.22), transparent 70%), linear-gradient(150deg, ${BRAND.tealDark}, ${BRAND.charcoal} 75%)` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          {org.logo ? <img src={org.logo} alt="" style={{ width: 44, height: 44, objectFit: 'contain', background: '#fff', borderRadius: 10, padding: 4 }} /> : <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(255,255,255,.18)', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 20 }}>{org.short.slice(0, 1)}</div>}
+          {org.logo ? <img src={org.logo} alt="" style={{ width: 44, height: 44, objectFit: 'contain', background: '#fff', borderRadius: 10, padding: 4 }} /> : <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(198,161,91,.22)', color: BRAND.gold, display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 20 }}>{org.short.slice(0, 1)}</div>}
           <div><Text weight="semibold" size={500} style={{ color: '#fff' }}>{org.nameEn}</Text><br /><Caption1 style={{ color: 'rgba(255,255,255,.75)' }}>{org.nameBn}</Caption1></div>
         </div>
         <div className="mf-pop" style={{ maxWidth: 520 }}>
-          <Title1 style={{ color: '#fff', fontSize: 40, lineHeight: 1.1 }}>Microfinance & NGO operations, beautifully simple.</Title1>
-          <p style={{ color: 'rgba(255,255,255,.85)', fontSize: 16, lineHeight: 1.6 }}>Members, samity, loans, savings, field collection, double-entry accounts, grants, HR and MRA-ready reporting — one secure app for head office, branches and the field. Works offline.</p>
+          <div style={{ width: 56, height: 3, background: BRAND.gold, borderRadius: 2, marginBottom: 20 }} />
+          <Title1 style={{ color: '#fff', fontSize: 40, lineHeight: 1.15, fontWeight: 700 }}>Microfinance and development work, managed with clarity.</Title1>
+          <p style={{ color: 'rgba(255,255,255,.86)', fontSize: 16, lineHeight: 1.7 }}>One secure workspace for members, samities, credit, savings, field collection, double-entry accounting, donor projects, payroll and regulatory reporting — at head office, in every branch and out in the field, with or without a connection.</p>
           <div style={{ display: 'flex', gap: 24, marginTop: 24, flexWrap: 'wrap' }}>
-            {[['Offline-first', 'Collect without internet'], ['Role-based', 'Every grade sees its own app'], ['MRA-ready', '70+ standard reports']].map(([a, b]) => (
-              <div key={a}><Text weight="semibold" style={{ color: '#fff' }}>{a}</Text><br /><Caption1 style={{ color: 'rgba(255,255,255,.7)' }}>{b}</Caption1></div>
+            {[['Works offline', 'Collect in the field without a signal'], ['Role-aware', 'Every post sees precisely its own work'], ['MRA-ready', '70+ statutory and management reports']].map(([a, b]) => (
+              <div key={a}><Text weight="semibold" style={{ color: BRAND.gold }}>{a}</Text><br /><Caption1 style={{ color: 'rgba(255,255,255,.7)' }}>{b}</Caption1></div>
             ))}
           </div>
         </div>
-        <Caption1 style={{ color: 'rgba(255,255,255,.6)', display: 'flex', alignItems: 'center', gap: 6 }}><ShieldCheckmark20Regular /> Argon2-protected sign-in · Tamper-evident audit trail · {APP_NAME}</Caption1>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}><Caption1 style={{ color: 'rgba(255,255,255,.65)', display: 'flex', alignItems: 'center', gap: 6 }}><ShieldCheckmark20Regular /> Encrypted sign-in · Tamper-evident audit trail · {APP_NAME}</Caption1><PetraCredit dark /></div>
       </div>
       <div className={s.panel}>
         <div className={`${s.box} mf-pop`}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <Subtitle1 as="h1" block>{t('Welcome back')}</Subtitle1>
+              <Subtitle1 as="h1" block style={{ fontWeight: 700 }}>{t('Welcome back')}</Subtitle1>
               <Caption1 style={{ color: tokens.colorNeutralForeground3 }}>{org.name} · {platformKind === 'mobile' ? 'Android' : platformKind === 'desktop' ? 'Desktop' : 'Web preview'}</Caption1>
             </div>
             <Dropdown size="small" value={lang === 'bn' ? 'বাংলা' : 'English'} onOptionSelect={(_, d) => setPref('lang', d.optionValue as 'en' | 'bn')} style={{ minWidth: 110 }}>
@@ -95,7 +98,8 @@ export function LoginPage() {
             </Field>
             <Button appearance="primary" size="large" type="submit" disabled={!!busy || !username || !password}>{busy === 'form' ? <Spinner size="tiny" /> : t('Sign in')}</Button>
           </form>
-          {(demo.data?.length ?? 0) > 0 && <Caption1 style={{ color: tokens.colorNeutralForeground3, textAlign: 'center' }}>Demo password for every account: <b>Demo@1234</b></Caption1>}
+          {(demo.data?.length ?? 0) > 0 && <Caption1 style={{ color: tokens.colorNeutralForeground3, textAlign: 'center' }}>Demonstration password for every account: <b>Demo@1234</b></Caption1>}
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}><PetraCredit /></div>
         </div>
       </div>
     </div>

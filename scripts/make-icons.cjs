@@ -5,12 +5,12 @@ const fs = require('fs');
 const path = require('path');
 
 const mark = (bg = true, pad = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A7FD4"/><stop offset="1" stop-color="#4F46B8"/></linearGradient>
-<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A6F77"/><stop offset="1" stop-color="#043E43"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3E6C8"/></linearGradient></defs>
 ${bg ? '<rect x="0" y="0" width="512" height="512" rx="112" fill="url(#g)"/>' : ''}
 <g transform="translate(${256 - (256 - pad) } ${pad}) scale(${(512 - 2 * pad) / 512})">
 <path d="M112 360 V170 c0-14 17-21 27-11 l85 85 c9 9 23 9 32 0 l85-85 c10-10 27-3 27 11 v190" fill="none" stroke="url(#w)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256" cy="388" r="26" fill="#FFD166"/></g></svg>`;
+<circle cx="256" cy="388" r="26" fill="#C6A15B"/></g></svg>`;
 
 async function render(page, svg, size, out, transparent = false) {
   await page.setViewportSize({ width: size, height: size });
@@ -49,9 +49,9 @@ function ico(pngs) {
     await render(page, mark(), Math.round(48 * k), `${res}/mipmap-${d}/ic_launcher_round.png`, true);
     await render(page, mark(false, 120), Math.round(108 * k), `${res}/mipmap-${d}/ic_launcher_foreground.png`, true);
   }
-  fs.writeFileSync(`${res}/values/ic_launcher_background.xml`, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#2F64C6</color>\n</resources>\n');
+  fs.writeFileSync(`${res}/values/ic_launcher_background.xml`, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#075B62</color>\n</resources>\n');
   // splash screens: brand gradient with centred mark
-  const splash = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F6CBD"/><stop offset="1" stop-color="#3B3FA0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#s)"/><g transform="translate(${w / 2 - 128} ${h / 2 - 128}) scale(.5)">${mark(false).replace(/<\/?svg[^>]*>/g, '')}</g></svg>`;
+  const splash = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#075B62"/><stop offset="1" stop-color="#252525"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#s)"/><g transform="translate(${w / 2 - 128} ${h / 2 - 128}) scale(.5)">${mark(false).replace(/<\/?svg[^>]*>/g, '')}</g></svg>`;
   for (const dir of fs.readdirSync(res).filter((x) => x.startsWith('drawable'))) {
     const f = `${res}/${dir}/splash.png`;
     if (!fs.existsSync(f)) continue;

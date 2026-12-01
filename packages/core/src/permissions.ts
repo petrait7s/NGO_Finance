@@ -197,7 +197,7 @@ export interface RoleTemplate {
 }
 
 const FIELD_OFFICER: RoleTemplate = {
-  code: 'field_officer', name: 'Field Officer', name_bn: 'মাঠ কর্মকর্তা', scope: 'samity', approval_limit_taka: 0, color: '#0F7B6C',
+  code: 'field_officer', name: 'Field Officer', name_bn: 'মাঠ কর্মকর্তা', scope: 'samity', approval_limit_taka: 0, color: '#2F8F83',
   description: 'Runs samity meetings, admits members, collects installments and savings.',
   permissions: [...p('dashboard', ['view']), ...p('members', ['view', 'create', 'edit', 'print']), ...p('samity', ['view', 'print']),
     ...p('loans', ['view', 'create', 'print']), ...p('savings', ['view', 'create', 'print']), ...p('collection', ['view', 'create', 'edit', 'print']),
@@ -205,7 +205,7 @@ const FIELD_OFFICER: RoleTemplate = {
   hidden_fields: ['staff.salary', 'staff.nid'],
 };
 const BRANCH_MANAGER: RoleTemplate = {
-  code: 'branch_manager', name: 'Branch Manager', name_bn: 'শাখা ব্যবস্থাপক', scope: 'branch', approval_limit_taka: 50000, color: '#2563EB',
+  code: 'branch_manager', name: 'Branch Manager', name_bn: 'শাখা ব্যবস্থাপক', scope: 'branch', approval_limit_taka: 50000, color: '#0B7A83',
   description: 'Supervises the branch, verifies and approves loans within the limit, verifies day close.',
   permissions: [...FIELD_OFFICER.permissions, ...p('members', ['delete', 'export']), ...p('samity', ['create', 'edit', 'export']),
     ...p('loans', ['edit', 'approve', 'export']), ...p('savings', ['edit', 'approve', 'export']), ...p('day_close', ['approve']),
@@ -214,13 +214,13 @@ const BRANCH_MANAGER: RoleTemplate = {
   hidden_fields: ['staff.nid'],
 };
 const AREA_MANAGER: RoleTemplate = {
-  code: 'area_manager', name: 'Area Manager', name_bn: 'এরিয়া ম্যানেজার', scope: 'area', approval_limit_taka: 200000, color: '#7C3AED',
+  code: 'area_manager', name: 'Area Manager', name_bn: 'এরিয়া ম্যানেজার', scope: 'area', approval_limit_taka: 200000, color: '#C6A15B',
   description: 'Oversees several branches, approves larger loans and write-offs, monitors PAR.',
   permissions: [...BRANCH_MANAGER.permissions, ...p('reports_finance', ['export']), ...p('payroll', ['view']), ...p('hr', ['print', 'export'])],
   hidden_fields: [],
 };
 const ACCOUNTANT: RoleTemplate = {
-  code: 'accountant', name: 'Accountant', name_bn: 'হিসাবরক্ষক', scope: 'branch', approval_limit_taka: 0, color: '#B45309',
+  code: 'accountant', name: 'Accountant', name_bn: 'হিসাবরক্ষক', scope: 'branch', approval_limit_taka: 0, color: '#8C6A2E',
   description: 'Maintains vouchers, cash & bank books, reconciliation and financial statements.',
   permissions: [...p('dashboard', ['view']), ...p('accounts', ACTIONS), ...p('assets', CRUD), ...p('reports', VIEWX), ...p('reports_finance', VIEWX),
     ...p('loans', ['view', 'print']), ...p('savings', ['view', 'print']), ...p('members', ['view']), ...p('payroll', ['view', 'create', 'print', 'export']),
@@ -228,7 +228,7 @@ const ACCOUNTANT: RoleTemplate = {
   hidden_fields: ['member.nid', 'member.income'],
 };
 const HO_ADMIN: RoleTemplate = {
-  code: 'ho_admin', name: 'Head Office Admin', name_bn: 'প্রধান কার্যালয় অ্যাডমিন', scope: 'all', approval_limit_taka: 1000000, color: '#0E7490',
+  code: 'ho_admin', name: 'Head Office Admin', name_bn: 'প্রধান কার্যালয় অ্যাডমিন', scope: 'all', approval_limit_taka: 1000000, color: '#075B62',
   description: 'Head office operations – products, users, structure, all-branch reporting, grants and payroll.',
   permissions: Array.from(new Set([...AREA_MANAGER.permissions, ...ACCOUNTANT.permissions, ...p('loan_products', ['view', 'create', 'edit', 'delete']),
     ...p('grants', ACTIONS), ...p('hr', CRUD), ...p('payroll', ['view', 'create', 'approve', 'print', 'export']), ...p('reports_donor', VIEWX),
@@ -237,7 +237,7 @@ const HO_ADMIN: RoleTemplate = {
   hidden_fields: [],
 };
 const AUDITOR: RoleTemplate = {
-  code: 'auditor', name: 'Auditor / Donor Viewer', name_bn: 'নিরীক্ষক / দাতা দর্শক', scope: 'all', approval_limit_taka: 0, color: '#64748B',
+  code: 'auditor', name: 'Auditor / Donor Viewer', name_bn: 'নিরীক্ষক / দাতা দর্শক', scope: 'all', approval_limit_taka: 0, color: '#6B7280',
   description: 'Read-only access to portfolio, accounts, donor reports and the audit trail.',
   permissions: [...p('dashboard', ['view']), ...p('members', ['view']), ...p('samity', ['view']), ...p('loans', ['view', 'print', 'export']),
     ...p('savings', ['view', 'print']), ...p('accounts', ['view', 'print', 'export']), ...p('assets', ['view']), ...p('grants', ['view', 'print', 'export']),
@@ -248,7 +248,7 @@ const ADMIN_SMALL: RoleTemplate = { ...HO_ADMIN, code: 'admin', name: 'Administr
 const MANAGER_SMALL: RoleTemplate = { ...BRANCH_MANAGER, code: 'manager', name: 'Manager', name_bn: 'ব্যবস্থাপক', scope: 'all', permissions: [...BRANCH_MANAGER.permissions, ...ACCOUNTANT.permissions], approval_limit_taka: 100000 };
 
 export const SUPER_ADMIN_TEMPLATE: RoleTemplate = {
-  code: SUPER_ADMIN, name: 'Super Admin', name_bn: 'সুপার অ্যাডমিন', scope: 'all', approval_limit_taka: 0, color: '#C50F1F',
+  code: SUPER_ADMIN, name: 'Super Admin', name_bn: 'সুপার অ্যাডমিন', scope: 'all', approval_limit_taka: 0, color: '#252525',
   description: 'Owner / system administrator. Always has every permission; cannot be restricted.', permissions: allPermissions(), hidden_fields: [],
 };
 

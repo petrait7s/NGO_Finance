@@ -4,14 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../state/store';
 
 const STEPS: { title: string; body: string; path: string; target?: string }[] = [
-  { title: '1 · Role-based workspace', body: 'One login, one app. Menus, screens, buttons and reports are generated from the signed-in user’s roles and scope. Switch role from the profile menu to see it change instantly.', path: '/', target: '[data-tour="nav"]' },
-  { title: '2 · Live dashboards', body: 'Portfolio, PAR, collection rate, savings and fund position computed from the ledger in real time. Every widget drills down.', path: '/' },
-  { title: '3 · Member & samity management', body: 'KYC with NID/mobile validation, offline district/upazila data, photo capture, duplicate detection and transfer between samities.', path: '/members' },
-  { title: '4 · Configurable loan workflow', body: 'Application → verification → approval chain (Branch Manager → Area Manager → Head Office by amount) → disbursement with automatic schedule and ledger posting.', path: '/approvals' },
-  { title: '5 · Field collection, offline-first', body: 'Auto-generated daily collection sheets, one-tap collection, instant bilingual receipt, GPS stamp and end-of-day cash closing. Works fully offline.', path: '/collection' },
-  { title: '6 · Sync Center', body: 'Every change is queued in an outbox. Toggle Offline, collect, then go Online and press Sync now to watch changes flow to the server.', path: '/admin/sync', target: '[data-tour="status"]' },
-  { title: '7 · Double-entry accounts & 70+ reports', body: 'Automatic postings, trial balance, balance sheet, cash book, MRA returns, PAR and donor reports – export to PDF, Excel or CSV.', path: '/reports' },
-  { title: '8 · White-label branding', body: 'Settings → Organization: change the NGO name, logo and accent colour. Splash, receipts and reports update immediately.', path: '/settings' },
+  { title: '1 · Role-based workspace', body: 'A single sign-in serves every post. Menus, screens, actions and reports follow the user’s role and area of responsibility. Switch role from the profile menu to see the workspace adapt instantly.', path: '/', target: '[data-tour="nav"]' },
+  { title: '2 · Live dashboards', body: 'Portfolio, portfolio at risk, recovery rate, savings and fund position — calculated live from the ledger. Every figure opens the detail behind it.', path: '/' },
+  { title: '3 · Member & samity management', body: 'Complete KYC with NID and mobile validation, offline district and upazila lists, photo capture, duplicate detection and transfers between samities.', path: '/members' },
+  { title: '4 · Configurable loan workflow', body: 'Application, verification, a tiered approval chain by amount (Branch → Area → Head Office) and disbursement — with the repayment schedule and ledger entries produced automatically.', path: '/approvals' },
+  { title: '5 · Field collection, offline-first', body: 'Daily collection sheets prepared automatically, one-tap collection, instant bilingual receipts, location stamping and end-of-day cash reconciliation — fully usable without a connection.', path: '/collection' },
+  { title: '6 · Sync Center', body: 'Every change is held safely on the device. Switch to offline, record a collection, then return online and press Sync now to send the queued changes to the server.', path: '/admin/sync', target: '[data-tour="status"]' },
+  { title: '7 · Double-entry accounts & 70+ reports', body: 'Automatic postings, trial balance, balance sheet, cash book, MRA returns, PAR and donor reports — each exportable to PDF, Excel or CSV.', path: '/reports' },
+  { title: '8 · White-label branding', body: 'Settings → Organization: apply any organisation’s name, logo and colour. The sign-in screen, receipts and reports adopt the new identity immediately.', path: '/settings' },
 ];
 
 /** Demo Tour overlay highlighting the eight key features in order. */

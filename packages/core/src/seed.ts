@@ -88,7 +88,7 @@ export async function seedDemo(ctx: Ctx, opts: SeedOptions, progress: Progress =
 
   // ---------- settings ----------
   const settings: Record<string, string> = {
-    'org.name': 'Nobodoy Unnayan Foundation', 'org.name_bn': 'নবোদয় উন্নয়ন ফাউন্ডেশন', 'org.short': 'NUF', 'org.accent': '#0F6CBD', 'org.logo': '',
+    'org.name': 'Nobodoy Unnayan Foundation', 'org.name_bn': 'নবোদয় উন্নয়ন ফাউন্ডেশন', 'org.short': 'NUF', 'org.accent': '#075B62', 'org.logo': '',
     'org.address': 'House 12, Road 7, Mohammadpur, Dhaka 1207', 'org.phone': '+880 2-9101234', 'org.email': 'info@nobodoy.org.bd', 'org.reg_no': 'NGOAB-2841', 'org.mra_license': 'MRA 00-12345-00678',
     'receipt.header': 'Microfinance Programme', 'receipt.footer': 'Thank you. Please keep this receipt. Helpline: 16XXX', 'demo.enabled': 'true', 'app.setup_done': 'true',
     'demo.tiles': JSON.stringify(['superadmin', 'hoadmin', 'area.tangail', 'bm.mirzapur', 'accountant', 'fo.mirzapur', 'auditor']), 'sync.online': 'true', 'loan.flat_rebate_bp': '10000',

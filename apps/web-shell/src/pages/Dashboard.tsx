@@ -20,7 +20,7 @@ export function DashboardPage() {
   return (
     <Page title={<div><Text size={600} weight="semibold" as="h1" style={{ display: 'block' }}>{greet}, {session.fullName.replace(/^(Md\.|Dr\.)\s*/, '').split(' ')[0]}</Text></div>} subtitle={`${session.roles.map((r) => r.name).join(', ')} · ${session.orgUnitName ?? ''} · ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`}>
       {kind === 'field' ? <FieldDashboard /> : kind === 'accountant' ? <AccountantDashboard /> : <OwnerDashboard auditor={kind === 'auditor'} />}
-      <Caption1 style={{ color: tokens.colorNeutralForeground4 }}>{t('All figures are computed live from the ledger and portfolio.')}</Caption1>
+      <Caption1 style={{ color: tokens.colorNeutralForeground4 }}>{t('All figures are calculated live from the general ledger and loan portfolio.')}</Caption1>
     </Page>
   );
 }

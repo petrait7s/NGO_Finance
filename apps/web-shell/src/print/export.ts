@@ -27,7 +27,7 @@ export async function exportTable(kind: 'xlsx' | 'pdf' | 'csv', title: string, r
     ws.addRow([]);
     const head = ws.addRow(cols.map((c) => c.label));
     head.font = { bold: true, color: { argb: 'FFFFFFFF' } };
-    head.eachCell((cell) => (cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F6CBD' } }));
+    head.eachCell((cell) => (cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF075B62' } }));
     const first = ws.rowCount + 1;
     for (const r of rows) ws.addRow(cols.map((c) => (c.type === 'money' ? Number(r[c.key] ?? 0) / 100 : c.type === 'number' || c.type === 'percent' ? Number(r[c.key] ?? 0) : String(r[c.key] ?? ''))));
     const last = ws.rowCount;

@@ -213,7 +213,7 @@ async function createWindow() {
   const st = loadState();
   const opts: BrowserWindowConstructorOptions = {
     width: st.width, height: st.height, x: st.x, y: st.y, minWidth: 1024, minHeight: 640, show: false, frame: false, titleBarStyle: 'hidden',
-    backgroundColor: '#f3f3f3', title: 'MicroFlow', icon: join(__dirname, '../build/icon.png'),
+    backgroundColor: '#f8f7f3', title: 'MicroFlow', icon: join(__dirname, '../build/icon.png'),
     webPreferences: { preload: join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, webSecurity: true },
   };
   if (process.platform === 'win32') Object.assign(opts, { backgroundMaterial: 'mica' });

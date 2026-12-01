@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Button, Caption1, Field, Input, Text, Textarea, tokens, TabList, Tab, Switch, Dropdown, Option, RadioGroup, Radio, MessageBar, MessageBarBody, Spinner, ProgressBar, Badge } from '@fluentui/react-components';
-import { Save20Regular, ImageAdd20Regular, Database20Regular, ShieldCheckmark20Regular, ArrowDownload20Regular, ArrowUpload20Regular, ArrowReset20Regular, Delete20Regular, Add20Regular, Copy20Regular, ArrowSync20Regular, Sparkle20Regular, Key20Regular } from '@fluentui/react-icons';
+import { Save20Regular, ImageAdd20Regular, Database20Regular, ShieldCheckmark20Regular, ArrowDownload20Regular, ArrowUpload20Regular, ArrowReset20Regular, Delete20Regular, Add20Regular, Copy20Regular, ArrowSync20Regular, SlideText20Regular, Key20Regular } from '@fluentui/react-icons';
 import { useTranslation } from 'react-i18next';
 import { Card, Grid, Kpi, Skeleton } from '@microflow/ui';
 import { Page, Avatar, KV, useOrg } from '../components/common';
@@ -13,6 +13,7 @@ import { platformKind, onEvent } from '../platform/client';
 import { desktop } from '../platform/bridge';
 import { confirmDialog, notify } from '../components/feedback';
 import { APP_VERSION } from '../version';
+import { PetraCredit } from '../components/Brand';
 
 export function SettingsPage() {
   const can = useCan();
@@ -63,7 +64,7 @@ function OrgSettings() {
             <Button icon={<ImageAdd20Regular />} disabled={dis} onClick={async () => { const img = await pickImageFile(); if (img) { if (img.length > 700_000) notify('Logo is large – a small PNG (≤ 500 KB) is recommended', 'warning'); setV({ ...v, 'org.logo': img }); } }}>Upload logo</Button>
             {v['org.logo'] && <Button appearance="subtle" disabled={dis} onClick={() => setV({ ...v, 'org.logo': '' })}>Remove logo</Button>}
           </div>
-          <Field label="Accent colour"><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>{ACCENTS.map((a) => <button key={a.value} disabled={dis} title={a.name} onClick={() => setV({ ...v, 'org.accent': a.value })} style={{ width: 32, height: 32, borderRadius: 16, background: a.value, border: v['org.accent'] === a.value ? `3px solid ${tokens.colorNeutralForeground1}` : '2px solid transparent', cursor: 'pointer' }} />)}<input type="color" aria-label="Custom colour" value={v['org.accent'] || '#0F6CBD'} onChange={(e) => setV({ ...v, 'org.accent': e.target.value })} disabled={dis} style={{ width: 40, height: 32, border: 'none', background: 'none' }} /></div></Field>
+          <Field label="Accent colour"><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>{ACCENTS.map((a) => <button key={a.value} disabled={dis} title={a.name} onClick={() => setV({ ...v, 'org.accent': a.value })} style={{ width: 32, height: 32, borderRadius: 16, background: a.value, border: v['org.accent'] === a.value ? `3px solid ${tokens.colorNeutralForeground1}` : '2px solid transparent', cursor: 'pointer' }} />)}<input type="color" aria-label="Custom colour" value={v['org.accent'] || '#075B62'} onChange={(e) => setV({ ...v, 'org.accent': e.target.value })} disabled={dis} style={{ width: 40, height: 32, border: 'none', background: 'none' }} /></div></Field>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
           <Field label="Organization name"><Input value={v['org.name']} onChange={set('org.name')} disabled={dis} /></Field>
@@ -242,7 +243,7 @@ function DemoTools() {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
       <Card title="Presentation">
-        <Button icon={<Sparkle20Regular />} onClick={() => setTour(true)} style={{ justifySelf: 'start' }}>Start Demo Tour</Button>
+        <Button icon={<SlideText20Regular />} onClick={() => setTour(true)} style={{ justifySelf: 'start' }}>Start Demo Tour</Button>
         <Caption1>Switch between demo roles from the profile menu (top-right) to show how screens change by grade.</Caption1>
       </Card>
       <Card title="Data">
@@ -269,7 +270,8 @@ function About() {
   return (
     <Card title="About MicroFlow" actions={<Button icon={<Copy20Regular />} onClick={diag}>Copy diagnostics</Button>}>
       <KV cols={3} items={[['Version', APP_VERSION], ['Platform', platformKind], ['Device id', st.data?.deviceId], ['Organization', org.nameEn], ['Business date', st.data?.today], ['Build', import.meta.env.MODE]]} />
-      <Caption1>MicroFlow – NGO & Microfinance suite. Offline-first, role-based, MRA-oriented. React · Fluent UI · SQLite · Electron · Capacitor.</Caption1>
+      <Caption1>MicroFlow is a complete operating platform for NGOs and microfinance institutions: offline-first, role-aware and aligned with MRA reporting.</Caption1>
+      <PetraCredit />
     </Card>
   );
 }

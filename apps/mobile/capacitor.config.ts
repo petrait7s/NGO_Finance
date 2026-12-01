@@ -4,9 +4,9 @@ const config: CapacitorConfig = {
   appId: 'org.microflow.app',
   appName: 'MicroFlow',
   webDir: '../web-shell/dist',
-  android: { allowMixedContent: false, captureInput: true, webContentsDebuggingEnabled: false, backgroundColor: '#0F6CBD' },
+  android: { allowMixedContent: false, captureInput: true, webContentsDebuggingEnabled: false, backgroundColor: '#075B62' },
   plugins: {
-    SplashScreen: { launchShowDuration: 3000, launchAutoHide: false, backgroundColor: '#0F6CBD', androidScaleType: 'CENTER_CROP', showSpinner: false },
+    SplashScreen: { launchShowDuration: 3000, launchAutoHide: false, backgroundColor: '#075B62', androidScaleType: 'CENTER_CROP', showSpinner: false },
     CapacitorSQLite: { androidIsEncryption: false, androidBiometric: { biometricAuth: false } },
   },
 };

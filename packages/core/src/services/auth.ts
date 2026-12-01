@@ -66,7 +66,7 @@ export function authService(ctx: Ctx) {
         if (!u) continue;
         const role = await db.selectFrom('user_roles').innerJoin('roles', 'roles.id', 'user_roles.role_id').select(['roles.name', 'roles.name_bn', 'roles.color']).where('user_roles.user_id', '=', u.id).executeTakeFirst();
         const unit = u.org_unit_id ? await db.selectFrom('org_units').select('name').where('id', '=', u.org_unit_id).executeTakeFirst() : null;
-        out.push({ ...u, role: role?.name ?? '', role_bn: role?.name_bn ?? '', color: role?.color ?? '#0F6CBD', unit: unit?.name ?? '' });
+        out.push({ ...u, role: role?.name ?? '', role_bn: role?.name_bn ?? '', color: role?.color ?? '#075B62', unit: unit?.name ?? '' });
       }
       return out;
     },

@@ -161,7 +161,7 @@ export function rolesService(ctx: Ctx) {
           }
           await ctx.update(trx, 'roles', r.id, { code: r.code, name: r.name, name_bn: r.name_bn ?? null, description: r.description ?? null, scope: r.scope, approval_limit: r.approval_limit, permissions: JSON.stringify(perms), hidden_fields: JSON.stringify(r.hidden_fields), color: r.color ?? null }, { audit: `Role ${r.name} permissions changed` });
         } else {
-          await ctx.insert(trx, 'roles', { code: r.code, name: r.name, name_bn: r.name_bn ?? null, description: r.description ?? null, scope: r.scope, approval_limit: r.approval_limit, permissions: JSON.stringify(perms), hidden_fields: JSON.stringify(r.hidden_fields), color: r.color ?? '#0F6CBD', is_system: 0, sort: 50 }, { audit: `Role ${r.name} created` });
+          await ctx.insert(trx, 'roles', { code: r.code, name: r.name, name_bn: r.name_bn ?? null, description: r.description ?? null, scope: r.scope, approval_limit: r.approval_limit, permissions: JSON.stringify(perms), hidden_fields: JSON.stringify(r.hidden_fields), color: r.color ?? '#075B62', is_system: 0, sort: 50 }, { audit: `Role ${r.name} created` });
         }
       });
       if (ctx.session) ctx.setSession(await buildSession(ctx, ctx.session.userId));

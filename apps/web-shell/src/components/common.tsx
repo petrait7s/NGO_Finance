@@ -104,7 +104,7 @@ export function useGridFmt() {
 export function useOrg() {
   const s = useApp((x) => x.settings);
   const lang = useApp((x) => x.lang);
-  return { name: (lang === 'bn' ? s['org.name_bn'] : s['org.name']) || s['org.name'] || 'MicroFlow', nameEn: s['org.name'] || 'MicroFlow', nameBn: s['org.name_bn'] || '', logo: s['org.logo'] || '', short: s['org.short'] || 'MF', address: s['org.address'] || '', phone: s['org.phone'] || '', header: s['receipt.header'] || '', footer: s['receipt.footer'] || '', accent: s['org.accent'] || '#0F6CBD', reg: s['org.reg_no'] || '', mra: s['org.mra_license'] || '' };
+  return { name: (lang === 'bn' ? s['org.name_bn'] : s['org.name']) || s['org.name'] || 'MicroFlow', nameEn: s['org.name'] || 'MicroFlow', nameBn: s['org.name_bn'] || '', logo: s['org.logo'] || '', short: s['org.short'] || 'MF', address: s['org.address'] || '', phone: s['org.phone'] || '', header: s['receipt.header'] || '', footer: s['receipt.footer'] || '', accent: s['org.accent'] || '#075B62', reg: s['org.reg_no'] || '', mra: s['org.mra_license'] || '' };
 }
 
 export const APP_NAME = 'MicroFlow';

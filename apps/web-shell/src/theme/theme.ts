@@ -9,7 +9,7 @@ const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] -
 
 /** Build a 16-step Fluent brand ramp from one accent colour (step 80 = accent). */
 export function brandRamp(accent: string): BrandVariants {
-  const c = hex(/^#[0-9a-f]{6}$/i.test(accent) ? accent : '#0F6CBD');
+  const c = hex(/^#[0-9a-f]{6}$/i.test(accent) ? accent : '#075B62');
   const ramp: Record<number, string> = {};
   const steps = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160];
   for (const s of steps) {
@@ -22,8 +22,8 @@ export function brandRamp(accent: string): BrandVariants {
 
 export type ThemeMode = 'light' | 'dark' | 'contrast' | 'system';
 export const ACCENTS = [
-  { name: 'Ocean', value: '#0F6CBD' }, { name: 'Teal', value: '#0F7B6C' }, { name: 'Indigo', value: '#5B5FC7' },
-  { name: 'Plum', value: '#8A2F8E' }, { name: 'Crimson', value: '#C50F1F' }, { name: 'Amber', value: '#B45309' },
+  { name: 'Deep Teal Green', value: '#075B62' }, { name: 'Champagne Gold', value: '#A8843F' }, { name: 'Charcoal', value: '#3A3A3A' },
+  { name: 'Ocean', value: '#0F6CBD' }, { name: 'Plum', value: '#8A2F8E' }, { name: 'Crimson', value: '#B4232A' },
 ];
 
 export function buildTheme(mode: ThemeMode, accent: string): Theme {
@@ -31,10 +31,10 @@ export function buildTheme(mode: ThemeMode, accent: string): Theme {
   const m = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
   if (m === 'contrast') return teamsHighContrastTheme;
   const brand = brandRamp(accent);
-  const font = '"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Inter Variable", "Noto Sans Bengali Variable", system-ui, sans-serif';
+  const font = '"Montserrat", "Tiro Bangla", "Segoe UI", system-ui, sans-serif';
   if (m === 'dark') {
     const t = createDarkTheme(brand);
-    return { ...t, colorBrandForeground1: brand[110], colorBrandForeground2: brand[120], fontFamilyBase: font, colorNeutralBackground1: '#202020', colorNeutralBackground2: '#1b1b1b', colorNeutralBackground3: '#161616' };
+    return { ...t, colorBrandForeground1: brand[110], colorBrandForeground2: brand[120], fontFamilyBase: font, colorNeutralBackground1: '#252525', colorNeutralBackground2: '#1f1f1f', colorNeutralBackground3: '#1a1a1a' };
   }
   const t = createLightTheme(brand);
   return { ...t, fontFamilyBase: font, colorNeutralBackground2: '#f7f7f8', colorNeutralBackground3: '#f1f2f4' };
